@@ -191,11 +191,16 @@ img{max-width:100%;height:auto;display:block}
 .price{text-align:center;font:600 clamp(42px,6vw,54px)/1 Fredoka,sans-serif;margin:4px 0 2px;white-space:nowrap}
 .price small{font-size:20px}
 .once{text-align:center;color:var(--soft);font-size:15px;margin-bottom:18px}
-.plan ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px;flex:1}
-.plan li{display:flex;gap:10px;font-size:16px}
-.plan li::before{content:"✓";flex:none;font-weight:800;color:#2fae7a}
+.plan ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:0;flex:1}
+.plan li{display:flex;align-items:center;gap:10px;font-size:15px;padding:9px 0;border-bottom:1px solid var(--line)}
+.plan li:last-child{border-bottom:none}
+.plan li::before{content:"✓";flex:none;font-weight:800;color:#2fae7a;font-size:16px}
 .plan li.no{color:#9a96ad;text-decoration:line-through}
 .plan li.no::before{content:"✕";color:#c4c0d4}
+.plan li .ltxt{flex:1}
+.plan li .lval{flex:none;color:#9a96ad;font-size:13px;font-weight:800;text-decoration:line-through;white-space:nowrap}
+.plan .bon-sep{margin:4px 0 2px;font:800 11px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tanD);padding:10px 0 2px;border-bottom:none!important}
+.plan .bon-sep::before{display:none!important}
 .plan .cta{width:100%}
 .seal{text-align:center;color:var(--soft);font-size:14px;margin-top:12px}
 @media(max-width:720px){.plans{grid-template-columns:1fr}.plan.pro{order:-1}}
@@ -392,11 +397,15 @@ document.getElementById("bonus").innerHTML = BONUS.map(([t,h,d,v],i) =>
 const total = BONUS.reduce((a,b) => a+b[3], 0);
 document.getElementById("btot").textContent = `São ${brl(total)} em bônus, inclusos no Kit Premium.`;
 
-const li = (t,no) => `<li${no?' class="no"':''}><span>${t}</span></li>`;
+const li  = (t,no,v) => `<li${no?' class="no"':''}><span class="ltxt">${t}</span>${v?`<span class="lval">R$ ${v}</span>`:''}</li>`;
+const sep = t => `<li class="bon-sep">${t}</li>`;
+const brlv = v => v.toFixed(2).replace(".",",");
 document.getElementById("proList").innerHTML =
- li("<b>+500 atividades adaptadas (8 áreas)</b>") + li("3 níveis de apoio") +
- li("<b>Kit +300 jogos e materiais para imprimir</b> (bingo, dominó, quebra-cabeça e pareamento)") +
- BONUS.map(b => li(b[0])).join("") + li("Suporte por e-mail");
+ li("<b>+500 atividades adaptadas</b> (8 áreas, 3 níveis de apoio)") +
+ li("<b>Kit +300 jogos</b> para imprimir (bingo, dominó, quebra-cabeça)") +
+ sep("5 bônus inclusos — avaliados em R$ 179") +
+ BONUS.map(b => li(b[0],false,brlv(b[3]))).join("") +
+ li("Suporte por e-mail");
 document.getElementById("finalList").innerHTML =
  ["+500 atividades adaptadas em 8 áreas","3 níveis de apoio em cada atividade","PDFs em A4 para imprimir quantas vezes quiser","5 bônus no Kit Premium","Garantia incondicional de 30 dias"].map(t => `<li>${t}</li>`).join("");
 
