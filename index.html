@@ -31,13 +31,15 @@ img{max-width:100%;height:auto;display:block}
 .cta.y{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #c99a00,0 14px 30px rgba(255,210,63,.25)}
 .ctawrap{text-align:center;margin-top:36px}
 .safe{font-size:14px;color:var(--soft);margin-top:12px}.dk .safe{color:#b9b5cc}
+.timerpill{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;font:800 14px Nunito,sans-serif;border-radius:99px;padding:8px 16px;margin-top:14px}
+.timerpill b{color:var(--sun);font-variant-numeric:tabular-nums;font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<style>.top{background:var(--dark);color:#fff;text-align:center;font-weight:800;font-size:15px;padding:10px 16px}.top b{color:var(--sun);white-space:nowrap}</style>
-<div class="top">Preço de lançamento: kit completo a partir de <b>R$ 9,90</b> · pagamento único</div>
+<style>.top{background:var(--dark);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:10px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}.top b{color:var(--sun);white-space:nowrap}.top span{white-space:nowrap}</style>
+<div class="top"><span>🔥 Preço de lançamento expira em <b id="timer1">10:00</b></span><span>· kit completo a partir de <b>R$ 9,90</b></span></div>
 
 <style>
 .hero{background:radial-gradient(1100px 600px at 80% 30%,#ffe3d4 0%,rgba(255,227,212,0) 60%),linear-gradient(180deg,#fff8f2 0%,#fff 100%);padding-top:clamp(32px,5vw,64px)}
@@ -183,7 +185,10 @@ img{max-width:100%;height:auto;display:block}
 .plan .tag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--tan);color:#fff;font-weight:800;font-size:14px;padding:5px 16px;border-radius:99px;white-space:nowrap}
 .plan .pim{background:linear-gradient(180deg,#fff2ea,#fff);border-radius:14px;margin-bottom:10px}
 .plan h3{font-size:22px;text-align:center;margin-bottom:0}
-.price{text-align:center;font:600 clamp(42px,6vw,54px)/1 Fredoka,sans-serif;margin:10px 0 2px;white-space:nowrap}
+.anchor{text-align:center;color:var(--soft);font-size:15px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+.anchor s{text-decoration-color:#c4c0d4}
+.save{background:#e63b3b;color:#fff;font:800 12px Nunito,sans-serif;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.price{text-align:center;font:600 clamp(42px,6vw,54px)/1 Fredoka,sans-serif;margin:4px 0 2px;white-space:nowrap}
 .price small{font-size:20px}
 .once{text-align:center;color:var(--soft);font-size:15px;margin-bottom:18px}
 .plan ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px;flex:1}
@@ -201,10 +206,12 @@ img{max-width:100%;height:auto;display:block}
   <div class="kick">Oferta de lançamento</div>
   <h2>Escolha o seu kit</h2>
   <p class="sub">Pagamento único. Acesso vitalício.</p>
+  <div class="timerpill">⏳ Preço de lançamento expira em <b id="timer2">10:00</b></div>
   <div class="plans" style="text-align:left">
    <div class="plan basic">
     <img class="pim" src="assets/mockup-kit.webp" width="960" height="652" loading="lazy" alt="Kit Básico com mais de 500 atividades">
     <h3>Kit Básico</h3>
+    <div class="anchor">De <s>R$ 189,90</s><span class="save">-95%</span></div>
     <div class="price"><small>R$</small> 9,90</div>
     <div class="once">pagamento único</div>
     <ul id="basicList"></ul>
@@ -215,6 +222,7 @@ img{max-width:100%;height:auto;display:block}
     <span class="tag">Mais escolhido</span>
     <img class="pim" src="assets/mockup-premium.webp" width="960" height="746" loading="lazy" alt="Kit Premium com mais de 800 atividades e bônus">
     <h3>Kit Premium</h3>
+    <div class="anchor">De <s>R$ 189,90</s><span class="save">-87%</span></div>
     <div class="price"><small>R$</small> 24,90</div>
     <div class="once">pagamento único</div>
     <ul id="proList"></ul>
@@ -292,6 +300,7 @@ img{max-width:100%;height:auto;display:block}
   <ul id="finalList"></ul>
   <a class="cta y" href="#planos">Escolher meu kit</a>
   <div class="safe">Compra segura · Acesso imediato · Garantia de 30 dias</div>
+  <div class="timerpill">⏳ Esse preço expira em <b id="timer3">10:00</b></div>
  </div>
 </section>
 
@@ -367,6 +376,14 @@ const FAQ = [
  ["O pagamento é mensal?","Não. Você paga uma única vez e o acesso é vitalício, incluindo as atualizações."]
 ];
 document.getElementById("faq").innerHTML = FAQ.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+/* Contador do preço de lançamento: 10 minutos, reinicia a cada visita */
+let tleft = 600;
+const fmt = s => String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const timers = ["timer1","timer2","timer3"].map(id => document.getElementById(id)).filter(Boolean);
+const paint = () => timers.forEach(el => el.textContent = fmt(tleft));
+paint();
+setInterval(() => { tleft = tleft > 0 ? tleft - 1 : 600; paint(); }, 1000);
 }
 </script>
 <!-- Meta Pixel / Utmify: colar os scripts aqui. -->
