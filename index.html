@@ -208,7 +208,7 @@ img{max-width:100%;height:auto;display:block}
   <div style="max-width:520px;margin:36px auto 0;text-align:left">
    <div class="plan pro" style="max-width:100%">
     <span class="tag">Oferta expira <span id="expdate2">hoje</span></span>
-    <img class="pim" src="assets/mockup-premium.webp" width="960" height="746" loading="lazy" alt="Kit Premium com mais de 800 atividades e bônus">
+    <img class="pim" src="assets/mockup-kit.webp" width="960" height="652" loading="lazy" alt="Kit com mais de 500 atividades adaptadas e bônus">
     <h3>Kit Premium</h3>
     <div class="anchor">De <s>R$ 189,90</s><span class="save">-87%</span></div>
     <div class="price"><small>R$</small> 24,90</div>
@@ -395,7 +395,7 @@ document.getElementById("btot").textContent = `São ${brl(total)} em bônus, inc
 
 const li = (t,no) => `<li${no?' class="no"':''}><span>${t}</span></li>`;
 document.getElementById("proList").innerHTML =
- li("<b>+800 atividades adaptadas (8 áreas)</b>") + li("3 níveis de apoio") +
+ li("<b>+500 atividades adaptadas (8 áreas)</b>") + li("3 níveis de apoio") +
  li("<b>Kit +300 jogos e materiais para imprimir</b> (bingo, dominó, quebra-cabeça e pareamento)") +
  BONUS.map(b => li(b[0])).join("") + li("Suporte por e-mail");
 document.getElementById("finalList").innerHTML =
