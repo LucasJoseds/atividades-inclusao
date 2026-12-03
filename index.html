@@ -39,7 +39,7 @@ img{max-width:100%;height:auto;display:block}
 <body>
 
 <style>.top{background:var(--dark);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:10px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}.top b{color:var(--sun);white-space:nowrap}.top span{white-space:nowrap}</style>
-<div class="top"><span>🔥 Preço de lançamento expira em <b id="timer1">10:00</b></span><span>· kit completo a partir de <b>R$ 9,90</b></span></div>
+<div class="top">🔥 Preço de lançamento expira <b id="expdate">hoje</b></div>
 
 <style>
 .hero{background:radial-gradient(1100px 600px at 80% 30%,#ffe3d4 0%,rgba(255,227,212,0) 60%),linear-gradient(180deg,#fff8f2 0%,#fff 100%);padding-top:clamp(32px,5vw,64px)}
@@ -197,36 +197,24 @@ img{max-width:100%;height:auto;display:block}
 .plan li.no{color:#9a96ad;text-decoration:line-through}
 .plan li.no::before{content:"✕";color:#c4c0d4}
 .plan .cta{width:100%}
-.plan.basic .cta{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
 .seal{text-align:center;color:var(--soft);font-size:14px;margin-top:12px}
 @media(max-width:720px){.plans{grid-template-columns:1fr}.plan.pro{order:-1}}
 </style>
 <section class="band" id="planos" style="background:linear-gradient(180deg,#fff8f2,#fff)">
  <div class="wrap center">
   <div class="kick">Oferta de lançamento</div>
-  <h2>Escolha o seu kit</h2>
+  <h2>Kit Premium — tudo que você precisa</h2>
   <p class="sub">Pagamento único. Acesso vitalício.</p>
-  <div class="timerpill">⏳ Preço de lançamento expira em <b id="timer2">10:00</b></div>
-  <div class="plans" style="text-align:left">
-   <div class="plan basic">
-    <img class="pim" src="assets/mockup-kit.webp" width="960" height="652" loading="lazy" alt="Kit Básico com mais de 500 atividades">
-    <h3>Kit Básico</h3>
-    <div class="anchor">De <s>R$ 189,90</s><span class="save">-95%</span></div>
-    <div class="price"><small>R$</small> 9,90</div>
-    <div class="once">pagamento único</div>
-    <ul id="basicList"></ul>
-    <a class="cta" id="ctaBasic" href="#">Quero o Básico</a>
-    <div class="seal">PDF · Acesso imediato · Garantia de 30 dias</div>
-   </div>
-   <div class="plan pro">
-    <span class="tag">Mais escolhido</span>
+  <div style="max-width:520px;margin:36px auto 0;text-align:left">
+   <div class="plan pro" style="max-width:100%">
+    <span class="tag">Oferta expira <span id="expdate2">hoje</span></span>
     <img class="pim" src="assets/mockup-premium.webp" width="960" height="746" loading="lazy" alt="Kit Premium com mais de 800 atividades e bônus">
     <h3>Kit Premium</h3>
     <div class="anchor">De <s>R$ 189,90</s><span class="save">-87%</span></div>
     <div class="price"><small>R$</small> 24,90</div>
     <div class="once">pagamento único</div>
     <ul id="proList"></ul>
-    <a class="cta" id="ctaPro" href="#">Quero o Premium</a>
+    <a class="cta" id="ctaPro" href="#">Quero o Kit Premium</a>
     <div class="seal">PDF · Acesso imediato · Garantia de 30 dias</div>
    </div>
   </div>
@@ -354,7 +342,6 @@ img{max-width:100%;height:auto;display:block}
   <ul id="finalList"></ul>
   <a class="cta y" href="#planos">Escolher meu kit</a>
   <div class="safe">Compra segura · Acesso imediato · Garantia de 30 dias</div>
-  <div class="timerpill">⏳ Esse preço expira em <b id="timer3">10:00</b></div>
  </div>
 </section>
 
@@ -407,9 +394,6 @@ const total = BONUS.reduce((a,b) => a+b[3], 0);
 document.getElementById("btot").textContent = `São ${brl(total)} em bônus, inclusos no Kit Premium.`;
 
 const li = (t,no) => `<li${no?' class="no"':''}><span>${t}</span></li>`;
-document.getElementById("basicList").innerHTML =
- li("+500 atividades adaptadas (8 áreas)") + li("3 níveis de apoio") +
- li("Kit +300 jogos e materiais para imprimir",1) + BONUS.map(b => li(b[0],1)).join("");
 document.getElementById("proList").innerHTML =
  li("<b>+800 atividades adaptadas (8 áreas)</b>") + li("3 níveis de apoio") +
  li("<b>Kit +300 jogos e materiais para imprimir</b> (bingo, dominó, quebra-cabeça e pareamento)") +
@@ -417,7 +401,6 @@ document.getElementById("proList").innerHTML =
 document.getElementById("finalList").innerHTML =
  ["+500 atividades adaptadas em 8 áreas","3 níveis de apoio em cada atividade","PDFs em A4 para imprimir quantas vezes quiser","5 bônus no Kit Premium","Garantia incondicional de 30 dias"].map(t => `<li>${t}</li>`).join("");
 
-document.getElementById("ctaBasic").href = CHECKOUT_BASICO;
 document.getElementById("ctaPro").href = CHECKOUT_PREMIUM;
 
 const FAQ = [
@@ -431,13 +414,11 @@ const FAQ = [
 ];
 document.getElementById("faq").innerHTML = FAQ.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 
-/* Contador do preço de lançamento: 10 minutos, reinicia a cada visita */
-let tleft = 600;
-const fmt = s => String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
-const timers = ["timer1","timer2","timer3"].map(id => document.getElementById(id)).filter(Boolean);
-const paint = () => timers.forEach(el => el.textContent = fmt(tleft));
-paint();
-setInterval(() => { tleft = tleft > 0 ? tleft - 1 : 600; paint(); }, 1000);
+/* Data de expiração: hoje à meia-noite */
+const meses = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const hoje = new Date();
+const dataFmt = `hoje, ${hoje.getDate()} de ${meses[hoje.getMonth()]}`;
+["expdate","expdate2"].forEach(id => { const el = document.getElementById(id); if(el) el.textContent = dataFmt; });
 }
 </script>
 <!-- Meta Pixel / Utmify: colar os scripts aqui. -->
