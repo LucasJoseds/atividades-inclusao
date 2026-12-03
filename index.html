@@ -37,7 +37,7 @@ h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
 .hero h1{font-size:clamp(32px,4.6vw,52px)}
 .hero p{font-size:19px;max-width:34em;margin:0 0 28px;color:#fff5ef}
 .hero .note{font-size:15px;margin-top:16px;color:#ffe3d6}
-.hero svg{width:100%;height:auto;display:block}
+.hero .pic img{width:100%;height:auto;display:block}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .pic{order:-1;max-width:420px;margin:0 auto}}
 </style>
 <header class="band hero">
@@ -48,35 +48,7 @@ h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
    <a class="cta" href="#planos">Quero as +500 atividades</a>
    <div class="note">Acesso imediato em PDF · Garantia de 30 dias</div>
   </div>
-  <div class="pic" aria-hidden="true">
-   <svg viewBox="0 0 440 400">
-    <defs><filter id="sh" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#7a2a07" flood-opacity=".35"/></filter></defs>
-    <g filter="url(#sh)">
-     <rect x="70" y="40" width="260" height="330" rx="14" fill="#efeaff" transform="rotate(-9 200 205)"/>
-     <rect x="100" y="30" width="260" height="330" rx="14" fill="#fff6d6" transform="rotate(5 230 195)"/>
-     <rect x="88" y="34" width="264" height="336" rx="14" fill="#fff"/>
-    </g>
-    <rect x="88" y="34" width="264" height="44" rx="14" fill="#ffd23f"/><rect x="88" y="62" width="264" height="16" fill="#ffd23f"/>
-    <text x="108" y="63" font-family="Fredoka,sans-serif" font-size="17" fill="#1d1b2e" font-weight="600">Ligue e conte</text>
-    <g fill="none" stroke="#f2672e" stroke-width="4">
-     <circle cx="128" cy="110" r="13" fill="#f2672e"/><circle cx="160" cy="110" r="13" fill="#f2672e"/><circle cx="192" cy="110" r="13" fill="#f2672e"/>
-     <rect x="280" y="96" width="44" height="30" rx="8" stroke="#1d1b2e" stroke-width="2.5"/>
-    </g>
-    <text x="294" y="119" font-family="Fredoka,sans-serif" font-size="22" fill="#1d1b2e">3</text>
-    <path d="M210 110 C240 110 250 111 276 111" stroke="#1d1b2e" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
-    <line x1="108" y1="148" x2="332" y2="148" stroke="#e4def5" stroke-width="2"/>
-    <text x="108" y="178" font-family="Fredoka,sans-serif" font-size="15" fill="#5b5872">Cubra o pontilhado</text>
-    <path d="M112 222 q20 -34 40 0 t40 0 t40 0 t40 0 t40 0" stroke="#b9b0e6" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
-    <path d="M112 222 q20 -34 40 0 t30 0" stroke="#f2672e" stroke-width="5" stroke-linecap="round" fill="none"/>
-    <line x1="108" y1="252" x2="332" y2="252" stroke="#e4def5" stroke-width="2"/>
-    <text x="108" y="280" font-family="Fredoka,sans-serif" font-size="15" fill="#5b5872">Minha rotina</text>
-    <g font-family="Nunito,sans-serif" font-size="11" fill="#1d1b2e" text-anchor="middle">
-     <rect x="108" y="292" width="64" height="58" rx="10" fill="#efeaff"/><circle cx="140" cy="314" r="11" fill="#ffd23f"/><text x="140" y="342">acordar</text>
-     <rect x="188" y="292" width="64" height="58" rx="10" fill="#efeaff"/><rect x="176" y="0" width="0" height="0"/><path d="M208 320 h24 l-4 -14 h-16z" fill="#f2672e"/><text x="220" y="342">comer</text>
-     <rect x="268" y="292" width="64" height="58" rx="10" fill="#efeaff"/><rect x="286" y="304" width="28" height="20" rx="3" fill="#7b6fd6"/><text x="300" y="342">escola</text>
-    </g>
-   </svg>
-  </div>
+  <div class="pic"><img src="assets/mockup-kit.webp" width="960" height="800" alt="Kit com mais de 500 atividades adaptadas: capa, fichas impressas e tablet" fetchpriority="high"></div>
  </div>
 </header>
 
@@ -116,6 +88,26 @@ h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
   <h2>+500 atividades adaptadas, divididas em 8 áreas de desenvolvimento</h2>
   <p style="max-width:40em;color:var(--soft)">Em vez de matérias soltas, o kit é organizado pelas habilidades que você trabalha no AEE e no plano do aluno.</p>
   <div class="agrid" id="areas"></div>
+ </div>
+</section>
+
+<style>
+.inside{background:var(--lil)}
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 20px;margin-top:24px;scrollbar-width:thin}
+.car figure{flex:0 0 clamp(220px,28vw,300px);margin:0;scroll-snap-align:start}
+.car img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 12px 30px rgba(40,20,60,.18);background:#fff}
+.car figcaption{font-weight:800;font-size:15px;margin-top:10px}
+.cnav{display:flex;gap:10px;justify-content:flex-end}
+.cnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 20px Nunito;cursor:pointer}
+.cnav button:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+</style>
+<section class="band inside">
+ <div class="wrap">
+  <div class="kick">Veja por dentro</div>
+  <h2>Algumas das fichas que você vai receber</h2>
+  <p style="max-width:40em;color:var(--soft);margin:0">Uma ficha de cada área. Visual limpo, comando curto e espaço para o aluno trabalhar.</p>
+  <div class="car" id="car" tabindex="0" aria-label="Amostras de fichas"></div>
+  <div class="cnav"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Próxima">→</button></div>
  </div>
 </section>
 
@@ -210,6 +202,7 @@ h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
   <p style="text-align:center;color:var(--soft);margin:0">Pagamento único. Acesso vitalício.</p>
   <div class="plans">
    <div class="plan basic">
+    <img src="assets/mockup-kit.webp" width="960" height="800" alt="Kit Básico com mais de 500 atividades" style="width:100%;height:auto;margin:-6px 0 4px">
     <h3>Kit Básico</h3>
     <div class="price"><small>R$</small> 9,90</div>
     <div class="once">pagamento único</div>
@@ -219,6 +212,7 @@ h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
    </div>
    <div class="plan pro">
     <span class="tag">Mais escolhido</span>
+    <img src="assets/mockup-premium.webp" width="960" height="800" alt="Kit Premium com mais de 800 atividades e bônus" style="width:100%;height:auto;margin:-6px 0 4px">
     <h3>Kit Premium</h3>
     <div class="price"><small>R$</small> 24,90</div>
     <div class="once">pagamento único</div>
@@ -320,6 +314,14 @@ document.getElementById("proList").innerHTML =
 
 document.getElementById("ctaBasic").href = CHECKOUT_BASICO;
 document.getElementById("ctaPro").href = CHECKOUT_PREMIUM;
+
+
+const FICHAS=["Alfabetização adaptada","Matemática com apoio concreto","Coordenação motora fina","Atenção e percepção visual","Autonomia e rotina","Habilidades socioemocionais"];
+const car=document.getElementById("car");
+car.innerHTML=FICHAS.map((t,i)=>`<figure><img src="assets/ficha-${i+1}.webp" width="640" height="905" loading="lazy" alt="Ficha de ${t}"><figcaption>${t}</figcaption></figure>`).join("");
+const step=d=>car.scrollBy({left:d*(car.firstElementChild.offsetWidth+18),behavior:"smooth"});
+document.getElementById("prev").onclick=()=>step(-1);document.getElementById("next").onclick=()=>step(1);
+car.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
 
 const FAQ = [
  ["Serve para quais alunos?","Para alunos com TEA, TDAH, deficiência intelectual, síndrome de Down e dificuldades de aprendizagem. As atividades são organizadas por habilidade e nível de apoio, então você escolhe pelo que o aluno precisa, não pelo diagnóstico."],
