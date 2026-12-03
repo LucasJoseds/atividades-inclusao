@@ -207,7 +207,6 @@ img{max-width:100%;height:auto;display:block}
   <p class="sub">Pagamento único. Acesso vitalício.</p>
   <div style="max-width:520px;margin:36px auto 0;text-align:left">
    <div class="plan pro" style="max-width:100%">
-    <span class="tag">Oferta expira <span id="expdate2">hoje</span></span>
     <img class="pim" src="assets/mockup-kit.webp" width="960" height="652" loading="lazy" alt="Kit com mais de 500 atividades adaptadas e bônus">
     <h3>Kit Premium</h3>
     <div class="anchor">De <s>R$ 189,90</s><span class="save">-87%</span></div>
@@ -410,6 +409,7 @@ const FAQ = [
  ["O material substitui o PEI ou a avaliação profissional?","Não. É um apoio pedagógico para o dia a dia. O bônus de PEI ajuda você a organizar o plano, mas ele continua sendo feito pela escola com base no aluno."],
  ["O material é físico?","Não. É 100% digital, em PDF. Você baixa e imprime em casa ou na escola, quantas vezes quiser."],
  ["Como recebo o material?","Logo após a confirmação do pagamento, o link de acesso chega no seu e-mail."],
+ ["Por que o preço está tão em conta?","Estamos em lançamento e queremos construir uma base de professoras que conheçam e validem o material. O preço de R$ 24,90 é o nosso preço de fundadora — quem entra agora garante esse valor para sempre, mesmo quando o kit for atualizado e o preço subir."],
  ["O pagamento é mensal?","Não. Você paga uma única vez e o acesso é vitalício, incluindo as atualizações."]
 ];
 document.getElementById("faq").innerHTML = FAQ.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
@@ -418,7 +418,7 @@ document.getElementById("faq").innerHTML = FAQ.map(([q,a]) => `<details><summary
 const meses = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const hoje = new Date();
 const dataFmt = `hoje, ${hoje.getDate()} de ${meses[hoje.getMonth()]}`;
-["expdate","expdate2"].forEach(id => { const el = document.getElementById(id); if(el) el.textContent = dataFmt; });
+const elExp = document.getElementById("expdate"); if(elExp) elExp.textContent = dataFmt;
 }
 </script>
 <!-- Meta Pixel / Utmify: colar os scripts aqui. -->
