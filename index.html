@@ -174,7 +174,7 @@ img{max-width:100%;height:auto;display:block}
   <p class="sub">Ferramentas para o que vem depois da atividade: plano, rotina, adaptação, registro e conversa com a família.</p>
   <div class="grid" id="bonus"></div>
   <p class="btot" id="btot"></p>
-  <div class="ctawrap" style="margin-top:20px"><a class="cta y" href="#planos">Quero o Kit Premium</a></div>
+  <div class="ctawrap" style="margin-top:20px"><a class="cta y" href="#planos">Quero garantir agora</a></div>
  </div>
 </section>
 
@@ -218,8 +218,8 @@ img{max-width:100%;height:auto;display:block}
     <div class="price"><small>R$</small> 24,90</div>
     <div class="once">pagamento único</div>
     <ul id="proList"></ul>
-    <a class="cta" id="ctaPro" href="#">Quero o Kit Premium</a>
-    <div class="seal">PDF · Acesso imediato · Garantia de 30 dias</div>
+    <a class="cta" id="ctaPro" href="#">Quero garantir agora</a>
+    <div class="seal">🔒 Compra 100% segura. Seus dados estão protegidos.</div>
    </div>
   </div>
  </div>
@@ -399,12 +399,11 @@ document.getElementById("btot").textContent = `São ${brl(total)} em bônus, inc
 
 const li  = (t,no,v) => `<li${no?' class="no"':''}><span class="ltxt">${t}</span>${v?`<span class="lval">R$ ${v}</span>`:''}</li>`;
 const sep = t => `<li class="bon-sep">${t}</li>`;
-const brlv = v => v.toFixed(2).replace(".",",");
 document.getElementById("proList").innerHTML =
  li("<b>+500 atividades adaptadas</b> (8 áreas, 3 níveis de apoio)") +
  li("<b>Kit +300 jogos</b> para imprimir (bingo, dominó, quebra-cabeça)") +
- sep("5 bônus inclusos — avaliados em R$ 179") +
- BONUS.map(b => li(b[0],false,brlv(b[3]))).join("") +
+ sep("5 bônus inclusos") +
+ BONUS.map(b => li(b[0])).join("") +
  li("Suporte por e-mail");
 document.getElementById("finalList").innerHTML =
  ["+500 atividades adaptadas em 8 áreas","3 níveis de apoio em cada atividade","PDFs em A4 para imprimir quantas vezes quiser","5 bônus no Kit Premium","Garantia incondicional de 30 dias"].map(t => `<li>${t}</li>`).join("");
